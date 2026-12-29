@@ -36,7 +36,7 @@ export function writeExpenses(expenses) {
 }
 export function newIdFor(list) {
   let suffix = 0;
-  const base = typeof globalThis.crypto?.randomUUID === 'function' ? globalThis.crypto.randomUUID() : Date.now().toString(36);
+  const base = typeof window.crypto?.randomUUID === 'function' ? window.crypto.randomUUID() : Date.now().toString(36);
   let id = base;
   while (list.some(item => item.id === id)) id = base + '-' + (++suffix);
   return id;
