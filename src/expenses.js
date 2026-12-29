@@ -38,6 +38,7 @@ export function newIdFor(list) {
   let suffix = 0;
   const base = typeof window.crypto?.randomUUID === 'function' ? window.crypto.randomUUID() : Date.now().toString(36);
   let id = base;
-  while (list.some(item => item.id === id)) id = base + '-' + (++suffix);
+  const ids = new Set(list.map(item => item.id));
+  while (ids.has(id)) id = base + '-' + (++suffix);
   return id;
 }
